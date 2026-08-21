@@ -11,17 +11,23 @@
   </head>
   <body style="padding: 0;">
     <main class="demo-col" style="height: 100dvh; overflow: hidden; padding: 1rem;">
-      <!-- Demo container copied from zed.dev (theme-preview-shell). data-demo attributes are added by hand to drive the animation in demo.js. -->
+      <!--
+        Demo container copied from zed.dev.
+        - data-ui      marks the major UI regions
+        - data-project / data-thread / data-tab label the repeated items
+        - data-demo*   mark the elements animated by demo.js
+      -->
       <div
+        data-ui="shell"
         id="theme-preview-shell"
         class="zedmono_68b2ac9d-module__4lpCoG__variable plexsans_ddf414f9-module__6Pd3rq__variable theme-preview font-plexSans size-full flex-1 flex min-w-0 border-1 border-(--border) rounded-lg overflow-hidden ring ring-offgray-200/60 dark:ring-offgray-200/40 bg-(--background) text-(--text) shadow-offgray-500/20 dark:shadow-black/20"
       >
         <div
           data-inspector-target="true"
-          class="relative flex flex-col w-64 bg-(--panel-background) w-48"
+          data-ui="project-panel" class="relative flex flex-col w-64 bg-(--panel-background) w-48"
         >
           <div
-            class="shrink-0 flex size-full flex-col overflow-hidden bg-(--title-bar-background) border-r border-(--border)"
+            data-ui="title-strip" class="shrink-0 flex size-full flex-col overflow-hidden bg-(--title-bar-background) border-r border-(--border)"
           >
             <div
               class="title-status-bar-height flex shrink-0 items-center border-b border-(--border) [&amp;_svg:not([class*=&#39;size-&#39;])]:size-3 [&amp;_svg:not([class*=&#39;size-&#39;])]:text-(--text-muted)"
@@ -66,9 +72,9 @@
                 <p class="text-[11px] text-(--text-muted)">Search…</p>
               </div>
             </div>
-            <div class="relative isolate flex-1 overflow-y-auto">
+            <div data-ui="thread-list" class="relative isolate flex-1 overflow-y-auto">
               <div
-                class="flex flex-col first:border-t-0 border-t border-(--border)"
+                data-project="zed" class="flex flex-col first:border-t-0 border-t border-(--border)"
               >
                 <div
                   class="tab-bar-height group flex items-center justify-between px-1.5 select-none text-[11px] text-(--text-muted) hover:bg-(--ghost_element-hover)"
@@ -138,7 +144,7 @@
                   </div>
                 </div>
                 <div
-                  class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none bg-(--ghost_element-selected)"
+                  data-thread="Add AccessKit support to GPUI elements" class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none bg-(--ghost_element-selected)"
                 >
                   <div class="h-4 flex items-center gap-1.5">
                     <span
@@ -231,7 +237,7 @@
                   </div>
                 </div>
                 <div
-                  class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
+                  data-thread="Fix panic in buffer rope on large paste" class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
                 >
                   <div class="h-4 flex items-center gap-1.5">
                     <span
@@ -445,7 +451,7 @@
                   </div>
                 </div>
                 <div
-                  class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
+                  data-thread="Add vim motion for surround pairs" class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
                 >
                   <div class="h-4 flex items-center gap-1.5">
                     <span
@@ -507,7 +513,7 @@
                   </div>
                 </div>
                 <div
-                  class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
+                  data-thread="Workspace close button hidden with single tab" class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
                 >
                   <div class="h-4 flex items-center gap-1.5">
                     <span
@@ -674,7 +680,7 @@
                   </div>
                 </div>
                 <div
-                  class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
+                  data-thread="GPUI text shaping perf regression" class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
                 >
                   <div class="h-4 flex items-center gap-1.5">
                     <span
@@ -776,7 +782,7 @@
                   </div>
                 </div>
                 <div
-                  class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
+                  data-thread="LSP hover tooltip positioning off-screen" class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
                 >
                   <div class="h-4 flex items-center gap-1.5">
                     <span
@@ -943,7 +949,7 @@
                   </div>
                 </div>
                 <div
-                  class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
+                  data-thread="Refactor project panel tree diffing" class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
                 >
                   <div class="h-4 flex items-center gap-1.5">
                     <span
@@ -1053,7 +1059,7 @@
                   </div>
                 </div>
                 <div
-                  class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
+                  data-thread="Add multicursor support in search replace" class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
                 >
                   <div class="h-4 flex items-center gap-1.5">
                     <span
@@ -1221,7 +1227,7 @@
                 </div>
               </div>
               <div
-                class="flex flex-col first:border-t-0 border-t border-(--border)"
+                data-project="cloud" class="flex flex-col first:border-t-0 border-t border-(--border)"
               >
                 <div
                   class="tab-bar-height group flex items-center justify-between px-1.5 select-none text-[11px] text-(--text-muted) hover:bg-(--ghost_element-hover)"
@@ -1291,7 +1297,7 @@
                   </div>
                 </div>
                 <div
-                  class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
+                  data-thread="Migrate billing endpoints to axum router" class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
                 >
                   <div class="h-4 flex items-center gap-1.5">
                     <span
@@ -1400,7 +1406,7 @@
                   </div>
                 </div>
                 <div
-                  class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
+                  data-thread="Add TanStack query keys for team settings" class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
                 >
                   <div class="h-4 flex items-center gap-1.5">
                     <span
@@ -1451,7 +1457,7 @@
                   </div>
                 </div>
                 <div
-                  class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
+                  data-thread="Fix stale cache on org membership change" class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
                 >
                   <div class="h-4 flex items-center gap-1.5">
                     <span
@@ -1618,7 +1624,7 @@
                   </div>
                 </div>
                 <div
-                  class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
+                  data-thread="Rust SDK pagination for collab sessions" class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
                 >
                   <div class="h-4 flex items-center gap-1.5">
                     <span
@@ -1722,7 +1728,7 @@
                   </div>
                 </div>
                 <div
-                  class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
+                  data-thread="Dashboard table sorting with TanStack" class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
                 >
                   <div class="h-4 flex items-center gap-1.5">
                     <span
@@ -1786,7 +1792,7 @@
                 </div>
               </div>
               <div
-                class="flex flex-col first:border-t-0 border-t border-(--border)"
+                data-project="zed.dev" class="flex flex-col first:border-t-0 border-t border-(--border)"
               >
                 <div
                   class="tab-bar-height group flex items-center justify-between px-1.5 select-none text-[11px] text-(--text-muted) hover:bg-(--ghost_element-hover)"
@@ -1856,7 +1862,7 @@
                   </div>
                 </div>
                 <div
-                  class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
+                  data-thread="Break out page sections into components" class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
                 >
                   <div class="h-4 flex items-center gap-1.5">
                     <span
@@ -1947,7 +1953,7 @@
                   </div>
                 </div>
                 <div
-                  class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
+                  data-thread="Fix hydration mismatch in blog layout" class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
                 >
                   <div class="h-4 flex items-center gap-1.5">
                     <span
@@ -2114,7 +2120,7 @@
                   </div>
                 </div>
                 <div
-                  class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
+                  data-thread="Refactor email submit API route" class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
                 >
                   <div class="h-4 flex items-center gap-1.5">
                     <span
@@ -2216,7 +2222,7 @@
                   </div>
                 </div>
                 <div
-                  class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
+                  data-thread="Add OG image generation for blog posts" class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
                 >
                   <div class="h-4 flex items-center gap-1.5">
                     <span
@@ -2383,7 +2389,7 @@
                   </div>
                 </div>
                 <div
-                  class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
+                  data-thread="Tailwind v4 migration for global.css tokens" class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
                 >
                   <div class="h-4 flex items-center gap-1.5">
                     <span
@@ -2493,7 +2499,7 @@
                   </div>
                 </div>
                 <div
-                  class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
+                  data-thread="Fix flaky MDX content loader tests" class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
                 >
                   <div class="h-4 flex items-center gap-1.5">
                     <span
@@ -2660,7 +2666,7 @@
                   </div>
                 </div>
                 <div
-                  class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
+                  data-thread="Add dark mode toggle to theme preview" class="group flex flex-col gap-0.5 p-1.5 cursor-default select-none hover:bg-(--ghost_element-hover)"
                 >
                   <div class="h-4 flex items-center gap-1.5">
                     <span
@@ -2763,7 +2769,7 @@
                 </div>
               </div>
               <div
-                class="flex flex-col first:border-t-0 border-t border-(--border)"
+                data-project="personal-project" class="flex flex-col first:border-t-0 border-t border-(--border)"
               >
                 <div
                   class="tab-bar-height group flex items-center justify-between px-1.5 select-none text-[11px] text-(--text-muted) hover:bg-(--ghost_element-hover)"
@@ -2836,7 +2842,7 @@
             </div>
             <div
               data-inspector-target="true"
-              class="flex shrink-0 title-status-bar-height px-1 justify-between items-center border-t bg-(--status_bar-background) border-(--border)"
+              data-ui="project-panel-footer" class="flex shrink-0 title-status-bar-height px-1 justify-between items-center border-t bg-(--status_bar-background) border-(--border)"
             >
               <div class="flex items-center gap-px">
                 <button
@@ -2930,10 +2936,10 @@
             </div>
           </div>
         </div>
-        <div class="flex flex-col size-full min-w-0">
+        <div data-ui="main-window" class="flex flex-col size-full min-w-0">
           <div
             data-inspector-target="true"
-            class="flex title-status-bar-height shrink-0 items-center border-b bg-(--title_bar-background) border-(--border) pl-1"
+            data-ui="title-bar" class="flex title-status-bar-height shrink-0 items-center border-b bg-(--title_bar-background) border-(--border) pl-1"
           >
             <div class="flex items-center">
               <button
@@ -3049,11 +3055,11 @@
           <div class="flex grow overflow-hidden min-w-0">
             <div
               data-inspector-target="true"
-              class="relative flex flex-col w-64 bg-(--panel-background) w-92 border-r border-(--border)"
+              data-ui="agent-panel" class="relative flex flex-col w-64 bg-(--panel-background) w-92 border-r border-(--border)"
             >
               <div class="size-full flex flex-col overflow-clip">
                 <div
-                  class="tab-bar-height w-full flex items-center justify-between border-b border-(--border) pl-1.5 pr-0.5"
+                  data-ui="agent-panel-header" class="tab-bar-height w-full flex items-center justify-between border-b border-(--border) pl-1.5 pr-0.5"
                 >
                   <span
                     class="select-none truncate text-[11px] font-medium text-(--text)"
@@ -3148,7 +3154,7 @@
                     </button>
                   </div>
                 </div>
-                <div class="flex-1 overflow-y-auto p-1.5">
+                <div data-ui="conversation" class="flex-1 overflow-y-auto p-1.5">
                   <div class="flex flex-col gap-3">
                     <div
                       data-demo="user"
@@ -3261,7 +3267,7 @@
                 </div>
                 <div
                   data-inspector-target="true"
-                  class="relative flex flex-col gap-3 border-t border-(--border) bg-(--editor-background) p-1.5 h-[100px] [&amp;&gt;textarea]:placeholder:text-(--text-placeholder)"
+                  data-ui="composer" class="relative flex flex-col gap-3 border-t border-(--border) bg-(--editor-background) p-1.5 h-[100px] [&amp;&gt;textarea]:placeholder:text-(--text-placeholder)"
                 >
                   <textarea
                     rows="1"
@@ -3467,12 +3473,12 @@
               </div>
             </div>
             <div
-              class="min-w-0 h-full flex-1 flex flex-col bg-(--editor-background)"
+              data-ui="editor" class="min-w-0 h-full flex-1 flex flex-col bg-(--editor-background)"
             >
               <div
                 class="flex-1 min-h-0 flex flex-col bg-(--editor-background)"
               >
-                <div class="tab-bar-height flex">
+                data-ui="tab-bar" <div class="tab-bar-height flex">
                   <div
                     data-inspector-target="true"
                     class="px-1 flex items-center gap-1 border-b border-r border-(--border) bg-(--tab-inactive_background)"
@@ -3526,7 +3532,7 @@
                   >
                     <div
                       data-inspector-target="true"
-                      class="relative text-xs text-nowrap h-full select-none group px-5 py-1.5 flex items-center justify-between border-b border-(--border) text-(--text) bg-(--tab-active_background) border-b-transparent!"
+                      data-tab="scheduler.tsx" class="relative text-xs text-nowrap h-full select-none group px-5 py-1.5 flex items-center justify-between border-b border-(--border) text-(--text) bg-(--tab-active_background) border-b-transparent!"
                     >
                       <span class="mr-1 *:size-3 text-(--text-muted)"></span>
                       <p>scheduler.tsx</p>
@@ -3555,7 +3561,7 @@
                     </div>
                     <div
                       data-inspector-target="true"
-                      class="relative text-xs text-nowrap h-full select-none group px-5 py-1.5 flex items-center justify-between border-b border-(--border) text-(--text-muted) bg-(--tab-inactive_background)"
+                      data-tab="catware.rs" class="relative text-xs text-nowrap h-full select-none group px-5 py-1.5 flex items-center justify-between border-b border-(--border) text-(--text-muted) bg-(--tab-inactive_background)"
                     >
                       <span class="mr-1 *:size-3 text-(--text-muted)"></span>
                       <p>catware.rs</p>
@@ -3584,7 +3590,7 @@
                     </div>
                     <div
                       data-inspector-target="true"
-                      class="relative text-xs text-nowrap h-full select-none group px-5 py-1.5 flex items-center justify-between border-b border-(--border) text-(--text-muted) bg-(--tab-inactive_background)"
+                      data-tab="Uncommitted Changes" class="relative text-xs text-nowrap h-full select-none group px-5 py-1.5 flex items-center justify-between border-b border-(--border) text-(--text-muted) bg-(--tab-inactive_background)"
                     >
                       <span class="mr-1 *:size-3 text-(--text-muted)"
                         ><svg
@@ -3644,7 +3650,7 @@
                     </div>
                     <div
                       data-inspector-target="true"
-                      class="relative text-xs text-nowrap h-full select-none group px-5 py-1.5 flex items-center justify-between border-b border-(--border) text-(--text-muted) bg-(--tab-inactive_background)"
+                      data-tab="panic" class="relative text-xs text-nowrap h-full select-none group px-5 py-1.5 flex items-center justify-between border-b border-(--border) text-(--text-muted) bg-(--tab-inactive_background)"
                     >
                       <span class="mr-1 *:size-3 text-(--text-muted)"
                         ><svg
@@ -3781,7 +3787,7 @@
                 </div>
                 <div
                   data-inspector-target="true"
-                  class="pl-2 pr-1 border-b border-(--border-variant) bg-(--editor-background)"
+                  data-ui="file-header" class="pl-2 pr-1 border-b border-(--border-variant) bg-(--editor-background)"
                 >
                   <div class="h-8.5 flex items-center justify-between gap-2">
                     <span
@@ -3913,7 +3919,7 @@
                     --scroll-area-corner-width: 0px;
                   "
                   id="scrollbar-root"
-                  class="flex-1 min-h-0"
+                  data-ui="code-view" class="flex-1 min-h-0"
                   data-has-overflow-y=""
                   data-overflow-y-end=""
                 >
@@ -3921,7 +3927,7 @@
                     role="presentation"
                     data-id="base-ui-_R_2ld9nealucnqalb_-viewport"
                     tabindex="0"
-                    class="size-full outline-none base-ui-disable-scrollbar"
+                    data-ui="code-content" class="size-full outline-none base-ui-disable-scrollbar"
                     style="
                       overflow: scroll;
                       --scroll-area-overflow-x-start: 0px;
@@ -3965,15 +3971,15 @@
               </div>
               <div
                 data-inspector-target="true"
-                class="relative flex flex-col w-64 bg-(--panel-background) w-full border-t border-(--border)"
+                data-ui="terminal" class="relative flex flex-col w-64 bg-(--panel-background) w-full border-t border-(--border)"
               >
-                <div class="tab-bar-height flex">
+                data-ui="terminal-tab-bar" <div class="tab-bar-height flex">
                   <div
                     class="flex divide-x border-r border-(--border) overflow-x-auto overscroll-x-none [scrollbar-width:none] [-ms-overflow-style:none] [&amp;::-webkit-scrollbar]:hidden"
                   >
                     <div
                       data-inspector-target="true"
-                      class="relative text-xs text-nowrap h-full select-none group px-5 py-1.5 flex items-center justify-between border-b border-(--border) text-(--text) bg-(--tab-active_background) border-b-transparent!"
+                      data-tab="zed.dev — zsh" class="relative text-xs text-nowrap h-full select-none group px-5 py-1.5 flex items-center justify-between border-b border-(--border) text-(--text) bg-(--tab-active_background) border-b-transparent!"
                     >
                       <span class="mr-1 *:size-3 text-(--text-muted)"></span>
                       <p>zed.dev — zsh</p>
@@ -4090,7 +4096,7 @@
                 </div>
                 <div
                   data-inspector-target="true"
-                  class="flex flex-1 gap-8 py-8 px-1 font-zed-mono text-xs bg-(--terminal-background) selection:bg-(--players-0-selection)"
+                  data-ui="terminal-output" class="flex flex-1 gap-8 py-8 px-1 font-zed-mono text-xs bg-(--terminal-background) selection:bg-(--players-0-selection)"
                 >
                   <div class="flex flex-col">
                     <pre
@@ -4373,7 +4379,7 @@
           </div>
           <div
             data-inspector-target="true"
-            class="flex shrink-0 title-status-bar-height px-1 justify-between items-center border-t bg-(--status_bar-background) border-(--border)"
+            data-ui="status-bar" class="flex shrink-0 title-status-bar-height px-1 justify-between items-center border-t bg-(--status_bar-background) border-(--border)"
           >
             <div class="flex items-center gap-px">
               <button
