@@ -1,0 +1,61 @@
+/*
+ * Page chrome for the standalone Zed demo.
+ * The demo itself is styled by tailwind.css + theme.css + fonts.css.
+ *
+ * The `dark` class on <html> is managed by demo.js (follows the system
+ * preference by default; press T to override).
+ */
+
+:root {
+  --page-bg: #f1f0ee;
+  --page-ink: #6b6f76;
+}
+:root.dark {
+  --page-bg: hsl(218 13% 7.5%);
+  --page-ink: #8a8f98;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--page-ink);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  box-sizing: border-box;
+  transition: background-color 0.25s ease;
+}
+
+.demo-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+/* The demo frame — 16:11, sized to fit the viewport in both dimensions */
+.demo-frame {
+  width: min(1180px, 100%, calc((100vh - 5rem) * 16 / 11));
+  aspect-ratio: 16 / 11;
+  display: flex;
+}
+
+.demo-hint {
+  font: 12px/1.5 system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  margin: 0;
+  user-select: none;
+}
+
+.demo-hint kbd {
+  font: inherit;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
