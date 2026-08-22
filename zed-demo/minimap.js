@@ -229,9 +229,11 @@
       labelTitle.textContent =
         "Turn " + hit.turn + " · " + TYPE_NAMES[hit.type] + " · " + pct + "% down";
       labelText.textContent = hit.summary + (belowPx > 0 ? " · " + belowPx + "px below" : " · end of thread");
+      label.style.display = "";
     } else {
       labelTitle.textContent = "";
       labelText.textContent = "";
+      label.style.display = "none";
     }
   }
 
