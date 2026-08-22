@@ -232,3 +232,24 @@ body {
 [data-ui="status-bar"] {
 	border-top: 0;
 }
+
+/* Thread Divider */
+hr.divider {
+	border: 0;
+	height: 1px;
+	flex: 1;
+	background: var(--border-disabled);
+}
+
+.opacity-75 {
+	opacity: 0.75;
+}
+.checkpoint .icon* {
+	opacity: 0.5;
+}
+.icon-restore {
+	transform: translateY(-0.5px);
+}
+.icon-compaction {
+	transform: translateY(-0.25px) translateX(1px);
+}

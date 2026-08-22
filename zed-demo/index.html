@@ -1038,9 +1038,24 @@
 										</button>
 									</div>
 								</div>
+								<!-- Conversation -->
 								<div data-ui="conversation" class="relative flex-1 flex pr-3 overflow-hidden">
 									<div data-ui="conversation-scroll" class="flex-1 overflow-y-auto overflow-x-hidden">
+										<!-- Conversation Content -->
 										<div data-ui="conversation-content" class="flex flex-col gap-3 p-1.5">
+											<!-- Checkpoint Milestone -->
+											<div data-demo-checkpoint="restore" class="checkpoint text-[10px] flex flex-row items-center gap-3">
+												<hr class="divider" />
+												<div class="flex items-center gap-1 opacity-75">
+													<svg height="10" width="10" viewBox="0 0 256 256" class="icon-restore">
+														<rect width="256" height="256" fill="none"/>
+														<polyline points="80 136 32 88 80 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+														<path d="M80,200h88a56,56,0,0,0,56-56h0a56,56,0,0,0-56-56H32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+													</svg>
+													<span class="">Restore Checkpoint</span>
+												</div>
+												<hr class="divider" />
+											</div>
 											<!-- Turn 1: User initial request -->
 											<div data-demo-turn="1" data-demo="user" class="p-1.5 text-[11px] text-(--text) border border-(--border) shadow rounded-sm bg-(--editor-background)">Let's explore using GPUI to add a minimap to agent conversations. First, let's check what existing patterns might be relevant for this.</div>
 											<!-- Turn 1: Agent tool calls + reply -->
@@ -1142,6 +1157,21 @@
 													Here's a concrete interaction model: the minimap handle is a resizable 60×24 px strip along the right edge. Clicking and dragging it scrolls the conversation to the corresponding position — I'd use a simple offset ratio: `(dragY / panelHeight) * totalScrollableHeight`. For the handle width, it should be `(visibleHeight / totalHeight) * panelHeight` — so at 50+ messages (say 2000px of content in a 400px panel), the handle would be ~100px wide showing roughly a 20% viewport. I'd add a hover state that expands the handle to 100px with a tooltip: clicking the handle locks it open and shows a larger preview overlay (like VS Code's minimap). For very long conversations, I'd also add a faint outline of all message blocks inside the handle to provide visual context — just shadow shapes at the correct relative positions, colored by message type (blue for agent, gray for user, subtle gray for tool calls). A second interaction: clicking anywhere on the
 													minimap scrollbar thumb-area (not the handle) jumps the scroll position directly. This covers: scroll-jump (click on bar), scroll-drag (drag handle), detail view (hover handle), and quick-peek (hover handle → shows outline overlay).
 												</div>
+											</div>
+											<!-- Compaction Milestone -->
+											<div data-demo-checkpoint="restore" class="checkpoint text-[10px] flex flex-row items-center gap-3">
+												<hr class="divider" />
+												<div class="flex items-center gap-0.5">
+													<svg height="12" width="12" viewBox="0 0 256 256" class="icon-compaction opacity-75">
+														<rect width="256" height="256" fill="none"/><polyline points="192 104 152 104 152 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="208" y1="48" x2="152" y2="104" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="64 152 104 152 104 192" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="48" y1="208" x2="104" y2="152" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="152 192 152 152 192 152" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="208" y1="208" x2="152" y2="152" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="104 64 104 104 64 104" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="48" y1="48" x2="104" y2="104" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+													</svg>
+													<span class="text-(--text) font-semibold" style="display: inline-block; padding: 0 2px;">Context Compacted</span>
+													<svg height="10" width="10" viewBox="0 0 256 256" class="opacity-75">
+														<rect width="256" height="256" fill="none"/>
+														<polyline points="208 96 128 176 48 96" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+													</svg>
+												</div>
+												<hr class="divider" />
 											</div>
 											<!-- Turn 4: User follow-up -->
 											<div data-demo-turn="4" data-demo="user" class="p-1.5 text-[11px] text-(--text) border border-(--border) shadow rounded-sm bg-(--editor-background)">This is looking good. Let's talk edge cases: what happens when the conversation is shorter than the panel (no scroll needed), what about when tool calls expand and change layout height, and can you sketch the styles for the handle and overview?</div>
