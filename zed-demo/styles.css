@@ -70,8 +70,23 @@ body {
 }
 [data-ui="agent-panel"] {
 	border-top: 1px solid var(--border);
+	border-bottom: 1px solid var(--border);
+}
+[data-ui="editor-terminal"] {
+	display: flex;
+	background: var(--background);
+	gap: .5rem;
 }
 [data-ui="editor"] {
+	border-bottom: 1px solid var(--border);
+}
+[data-ui="editor"], [data-ui="terminal"] {
 	border-top: 1px solid var(--border);
 	border-left: 1px solid var(--border);
+}
+[data-ui="editor-terminal"] {
+	border-bottom: 1px solid var(--border);
+}
+[data-ui="status-bar"] {
+	border-top: 0;
 }
