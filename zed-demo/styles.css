@@ -66,29 +66,26 @@ body {
 	* dark theme (T) just works.
 */
 
-/* Keep message text clear of the 60px strip (60 + 4px inset + 4px gap).
- * Not a tailwind arbitrary utility — the compiled tailwind.css is frozen. */
-	[data-ui="conversation-content"] {
-	padding-right: 16px;
+/* Scrolling wrapper — contains the thread with overflow-hidden.
+ * The minimap sits outside this wrapper so it can expand without clipping. */
+[data-ui="conversation-scroll-container"] {
+	position: relative;
+	overflow: hidden;
 }
 
 .conversation-minimap {
 	position: absolute;
-	top: 4px;
-	bottom: 4px;
-	right: 4px;
+	top: 0;
+	bottom: 0;
+	right: 0;
 	width: 12px;
 	z-index: 10;
 	background: var(--panel-background);
-	border: 1px solid var(--border);
+	border-left: 1px solid var(--border);
 	cursor: pointer;
 	touch-action: none;
 	user-select: none;
 	transition: width 200ms cubic-bezier(0.2, 0, 0, 1);
-}
-
-.dark .conversation-minimap {
-	box-shadow: 0 1px 6px rgb(0 0 0 / 45%);
 }
 
 /* Hover: expand into a zoomed overview of the thread */
@@ -109,7 +106,7 @@ body {
 
 .conversation-minimap .mm-block {
 	position: absolute;
-	transition: top 140ms ease-out, height 140ms ease-out;
+	border-radius: 3px;
 }
 
 /* Full-width blocks with 1px margin */
