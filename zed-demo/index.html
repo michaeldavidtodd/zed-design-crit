@@ -1040,8 +1040,8 @@
 										</button>
 									</div>
 								</div>
-								<div data-ui="conversation" class="flex-1 overflow-y-auto p-1.5">
-									<div class="flex flex-col gap-3">
+								<div data-ui="conversation" class="relative flex-1 overflow-y-auto p-1.5">
+									<div data-ui="conversation-content" class="flex flex-col gap-3">
 										<!-- Turn 1: User initial request -->
 										<div data-demo-turn="1" data-demo="user" class="p-1.5 text-[11px] text-(--text) border border-(--border) shadow rounded-sm bg-(--editor-background)">Let's explore using GPUI to add a minimap to agent conversations. First, let's check what existing patterns might be relevant for this.</div>
 										<!-- Turn 1: Agent tool calls + reply -->
@@ -1180,6 +1180,21 @@
 										<div class="flex flex-col gap-1">
 											<div data-demo-reply class="px-2 py-1 text-[11px] leading-relaxed text-(--text)">Summary: We're adding an absolutely-positioned minimap overlay (60px wide) along the right edge of the agent panel conversation. It renders scaled message blocks showing content hierarchy — wider handle when scrolled far down, full-height when at top. Interactions: drag handle to scroll, click handle area to jump, hover to expand with overview overlay. Edge cases covered: short conversations (thin handle), layout shifts from expanded tool calls (debounced recalculation with smooth CSS transitions). Follow-ups: (a) estimate GPUI component implementation effort, (b) prototype the overview overlay rendering approach (canvas vs elements), (c) consider accessibility — keyboard navigation through the minimap, (d) design a compact mode toggle for ultra-narrow panel widths, (e) explore whether tool call collapse state should persist when scrolling past (for quick context). Would you like to continue with any of these?</div>
 										</div>
+									</div>
+									<!-- Minimap overlay: scaled message blocks + viewport handle.
+									     Rendered by minimap.js; positioned inside the conversation
+									     scroller so it stays pinned while the thread scrolls.
+									     Supports: drag-to-scroll, click-to-jump, hover overview,
+									     arrow keys / Home / End to navigate. -->
+									<div data-ui="conversation-minimap" class="conversation-minimap" role="slider" aria-label="Thread scroll position" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" tabindex="0">
+										<!-- Chevron: subtle inward-pointing chevron that appears on hover,
+										     signaling the strip can be expanded for overview. -->
+										<svg class="mm-chevron" data-minimap-chevron width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true">
+											<path d="M2 1L6 6L2 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+										</svg>
+										<div class="mm-track" data-minimap-track></div>
+										<div class="mm-handle" data-minimap-handle></div>
+										<div class="mm-label" data-minimap-label></div>
 									</div>
 								</div>
 								<div data-inspector-target="true" data-ui="composer" class="relative flex flex-col gap-3 border-t border-(--border) bg-(--editor-background) p-1.5 h-[100px] [&amp;&gt;textarea]:placeholder:text-(--text-placeholder)">
@@ -1622,5 +1637,6 @@
 			</p>
 		</main>
 		<script src="demo.js"></script>
+		<script src="minimap.js"></script>
 	</body>
 </html>
