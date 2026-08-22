@@ -59,3 +59,19 @@ body {
   border-radius: 4px;
   background: color-mix(in srgb, currentColor 12%, transparent);
 }
+
+/* Layout changes */
+[data-ui="main-window-body"] {
+	gap: .5rem;
+}
+[data-ui="title-bar"] {
+	border-bottom: 0;
+	margin-bottom: -1px; // Acounts for shifting the bottom border to the tops of the panels below
+}
+[data-ui="agent-panel"] {
+	border-top: 1px solid var(--border);
+}
+[data-ui="editor"] {
+	border-top: 1px solid var(--border);
+	border-left: 1px solid var(--border);
+}
