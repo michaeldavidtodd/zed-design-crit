@@ -26,9 +26,17 @@
   const shell = document.getElementById("theme-preview-shell");
   if (!shell) return;
 
-  const scroller = shell.querySelector('[data-ui="conversation"]');
+  // New structure:
+  //   conversation (relative flex) — wrapper for layout
+  //     conversation-scroll (overflow-y-auto) — the actual scroll container
+  //       conversation-content — message blocks
+  //     conversation-minimap (absolute) — pinned overlay, sibling of scroll
+  const conversation = shell.querySelector('[data-ui="conversation"]');
+  if (!conversation) return;
+
+  const scroller = shell.querySelector('[data-ui="conversation-scroll"]');
   const content = scroller && scroller.querySelector('[data-ui="conversation-content"]');
-  const minimap = scroller && scroller.querySelector('[data-ui="conversation-minimap"]');
+  const minimap = shell.querySelector('[data-ui="conversation-minimap"]');
   if (!scroller || !content || !minimap) return;
 
   const track = minimap.querySelector("[data-minimap-track]");
@@ -101,8 +109,8 @@
   }
 
   function layout() {
-    contentH = scroller.scrollHeight;
-    const viewH = scroller.clientHeight;
+    contentH = content.scrollHeight;
+    const viewH = content.clientHeight;
     maxScroll = Math.max(0, contentH - viewH);
     // The whole document maps onto the whole strip.
     scale = stripHeight() / Math.max(1, contentH);
@@ -121,12 +129,12 @@
   function handleRect() {
     const h = Math.min(
       stripHeight(),
-      Math.max(MIN_HANDLE, scroller.clientHeight * scale)
+      Math.max(MIN_HANDLE, content.clientHeight * scale)
     );
     const t =
       maxScroll === 0
         ? 0
-        : clamp((scroller.scrollTop / contentH) * stripHeight(), 0, stripHeight() - h);
+        : clamp((content.scrollTop / contentH) * stripHeight(), 0, stripHeight() - h);
     return { top: t, height: h };
   }
 
@@ -174,7 +182,7 @@
     if (dragging) {
       if (!moved && Math.abs(y - startY) > 2) moved = true;
       if (moved) {
-        scroller.scrollTop = clamp((y - grabDY) / scale, 0, maxScroll);
+        content.scrollTop = clamp((y - grabDY) / scale, 0, maxScroll);
         positionHandle();
       }
     } else if (e.pointerType === "mouse") {
@@ -188,7 +196,7 @@
     minimap.classList.remove("is-dragging");
     if (!moved) {
       // Plain click on the strip (handle or track): jump, centered.
-      scroller.scrollTo({ top: scrollForY(stripY(e)), behavior: "smooth" });
+      content.scrollTo({ top: scrollForY(stripY(e)), behavior: "smooth" });
     }
   }
   minimap.addEventListener("pointerup", endDrag);
@@ -235,6 +243,7 @@
 
   new ResizeObserver(refresh).observe(content);
   new ResizeObserver(refresh).observe(scroller);
+  new ResizeObserver(refresh).observe(conversation); // wrapper sets minimap height bounds
   new MutationObserver(refresh).observe(content, {
     subtree: true,
     childList: true,
@@ -243,7 +252,7 @@
     attributeFilter: ["hidden"],
   });
 
-  scroller.addEventListener("scroll", positionHandle, { passive: true });
+  content.addEventListener("scroll", positionHandle, { passive: true });
   window.addEventListener("resize", layout);
 
   // --- Keyboard navigation (ARIA slider role) -------------------------------
@@ -251,25 +260,25 @@
   minimap.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown" || e.key === "PageDown") {
       e.preventDefault();
-      const step = e.key === "PageDown" ? scroller.clientHeight : 40;
-      scroller.scrollTo({ top: Math.min(scroller.scrollTop + step, maxScroll), behavior: "smooth" });
+      const step = e.key === "PageDown" ? content.clientHeight : 40;
+      content.scrollTo({ top: Math.min(content.scrollTop + step, maxScroll), behavior: "smooth" });
     } else if (e.key === "ArrowUp" || e.key === "PageUp") {
       e.preventDefault();
-      const step = e.key === "PageUp" ? scroller.clientHeight : 40;
-      scroller.scrollTo({ top: Math.max(scroller.scrollTop - step, 0), behavior: "smooth" });
+      const step = e.key === "PageUp" ? content.clientHeight : 40;
+      content.scrollTo({ top: Math.max(content.scrollTop - step, 0), behavior: "smooth" });
     } else if (e.key === "Home") {
       e.preventDefault();
-      scroller.scrollTo({ top: 0, behavior: "smooth" });
+      content.scrollTo({ top: 0, behavior: "smooth" });
     } else if (e.key === "End") {
       e.preventDefault();
-      scroller.scrollTo({ top: maxScroll, behavior: "smooth" });
+      content.scrollTo({ top: maxScroll, behavior: "smooth" });
     }
   });
 
   // Expose ARIA slider state for screen readers
   let previousScrollPct = -1;
   function updateAria() {
-    const pct = maxScroll === 0 ? 0 : Math.round((scroller.scrollTop / maxScroll) * 100);
+    const pct = maxScroll === 0 ? 0 : Math.round((content.scrollTop / maxScroll) * 100);
     if (pct !== previousScrollPct) {
       previousScrollPct = pct;
       minimap.setAttribute("aria-valuenow", pct);
@@ -279,7 +288,7 @@
       minimap.setAttribute("tabindex", "0");
     }
   }
-  scroller.addEventListener("scroll", updateAria, { passive: true });
+  content.addEventListener("scroll", updateAria, { passive: true });
 
   // Emit aria-valuenow on user interaction (drag/click)
   minimap.addEventListener("pointerdown", () => {
