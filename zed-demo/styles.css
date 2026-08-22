@@ -1,248 +1,212 @@
 /*
- * Page chrome for the standalone Zed demo.
- * The demo itself is styled by tailwind.css + theme.css + fonts.css.
- *
- * The `dark` class on <html> is managed by demo.js (follows the system
- * preference by default; press T to override).
- */
+* Page chrome for the standalone Zed demo.
+* The demo itself is styled by tailwind.css + theme.css + fonts.css.
+*
+* The `dark` class on <html> is managed by demo.js (follows the system
+* preference by default; press T to override).
+*/
 
 :root {
-  --page-bg: #f1f0ee;
-  --page-ink: #6b6f76;
+	--page-bg: #f1f0ee;
+	--page-ink: #6b6f76;
 }
 :root.dark {
-  --page-bg: hsl(218 13% 7.5%);
-  --page-ink: #8a8f98;
+	--page-bg: hsl(218 13% 7.5%);
+	--page-ink: #8a8f98;
 }
 
-html,
-body {
-  height: 100%;
+html, body {
+	height: 100%;
 }
 
 body {
-  margin: 0;
-  background: var(--page-bg);
-  color: var(--page-ink);
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  box-sizing: border-box;
-  transition: background-color 0.25s ease;
+	margin: 0;
+	background: var(--page-bg);
+	color: var(--page-ink);
+	display: grid;
+	place-items: center;
+	padding: 1rem;
+	box-sizing: border-box;
+	transition: background-color 0.25s ease;
 }
 
 .demo-col {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-  width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.75rem;
+	width: 100%;
 }
 
 /* The demo frame — 16:11, sized to fit the viewport in both dimensions */
 .demo-frame {
-  width: min(1180px, 100%, calc((100vh - 5rem) * 16 / 11));
-  aspect-ratio: 16 / 11;
-  display: flex;
+	width: min(1180px, 100%, calc((100vh - 5rem) * 16 / 11));
+	aspect-ratio: 16 / 11;
+	display: flex;
 }
 
 .demo-hint {
-  font: 12px/1.5 system-ui, sans-serif;
-  letter-spacing: 0.01em;
-  margin: 0;
-  user-select: none;
+	font: 12px/1.5 system-ui, sans-serif;
+	letter-spacing: 0.01em;
+	margin: 0;
+	user-select: none;
 }
 
 .demo-hint kbd {
-  font: inherit;
-  padding: 1px 5px;
-  border-radius: 4px;
-  background: color-mix(in srgb, currentColor 12%, transparent);
+	font: inherit;
+	padding: 1px 5px;
+	border-radius: 4px;
+	background: color-mix(in srgb, currentColor 12%, transparent);
 }
 
 /*
- * Agent panel conversation minimap.
- * Overlay rendered by minimap.js along the right edge of the
- * conversation scroller; colors come from theme.css tokens so the
- * dark theme (T) just works.
- */
+	* Agent panel conversation minimap.
+	* Overlay rendered by minimap.js along the right edge of the
+	* conversation scroller; colors come from theme.css tokens so the
+	* dark theme (T) just works.
+*/
 
 /* Keep message text clear of the 60px strip (60 + 4px inset + 4px gap).
  * Not a tailwind arbitrary utility — the compiled tailwind.css is frozen. */
-[data-ui="conversation-content"] {
-  padding-right: 68px;
+	[data-ui="conversation-content"] {
+	padding-right: 16px;
 }
 
 .conversation-minimap {
-  position: absolute;
-  top: 4px;
-  bottom: 4px;
-  right: 4px;
-  width: 60px;
-  z-index: 10;
-  border-radius: 6px;
-  background: var(--panel-background);
-  border: 1px solid var(--border);
-  box-shadow: 0 1px 6px rgb(0 0 0 / 8%);
-  cursor: pointer;
-  touch-action: none;
-  user-select: none;
-  transition: width 200ms cubic-bezier(0.2, 0, 0, 1);
-}
-
-/* Compact mode: when the panel is narrow, shrink the minimap strip. */
-@media (max-width: 360px) {
-  .conversation-minimap {
-    width: 28px;
-    border-radius: 4px;
-    right: 2px;
-  }
-  .conversation-minimap.is-hover {
-    width: 100px;
-  }
-  .conversation-minimap .mm-block--user { width: 18px; right: 1px; }
-  .conversation-minimap .mm-block--agent { width: 14px; right: 2px; }
-  .conversation-minimap .mm-block--tool  { width: 10px; right: 3px; }
+	position: absolute;
+	top: 4px;
+	bottom: 4px;
+	right: 4px;
+	width: 12px;
+	z-index: 10;
+	background: var(--panel-background);
+	border: 1px solid var(--border);
+	cursor: pointer;
+	touch-action: none;
+	user-select: none;
+	transition: width 200ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .dark .conversation-minimap {
-  box-shadow: 0 1px 6px rgb(0 0 0 / 45%);
+	box-shadow: 0 1px 6px rgb(0 0 0 / 45%);
 }
 
 /* Hover: expand into a zoomed overview of the thread */
 .conversation-minimap.is-hover {
-  width: 180px;
-}
-
-/* Compact mode hover */
-@media (max-width: 360px) {
-  .conversation-minimap.is-hover {
-    width: 100px;
-  }
+	width: 48px;
 }
 
 /* Scaled message blocks (one per message/tool row/reply) */
 .conversation-minimap .mm-track {
-  position: absolute;
-  inset: 0;
-  transform-origin: right center;
-  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+	position: absolute;
+	inset: 0px;
+	transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .conversation-minimap.is-hover .mm-track {
-  transform: scaleX(3);
+	transform: none;
 }
 
 .conversation-minimap .mm-block {
-  position: absolute;
-  border-radius: 1px;
-  transition: top 140ms ease-out, height 140ms ease-out;
+	position: absolute;
+	transition: top 140ms ease-out, height 140ms ease-out;
 }
 
-/* Content hierarchy: user = widest, agent = mid, tool = narrow + indented */
+/* Full-width blocks with 1px margin */
 .conversation-minimap .mm-block--user {
-  width: 42px;
-  right: 2px;
-  background: var(--border-selected);
+	inset: 0;
+	background: var(--border-selected);
 }
 
 .conversation-minimap .mm-block--agent {
-  width: 32px;
-  right: 6px;
-  background: var(--border);
+	inset: 0;
+	background: var(--border);
 }
 
 .conversation-minimap .mm-block--tool {
-  width: 20px;
-  right: 8px;
-  background: var(--border-variant);
+	inset: 0;
+	background: var(--border-variant);
 }
 
 /* Viewport handle — mirrors the editor's minimap thumb */
 .conversation-minimap .mm-handle {
-  position: absolute;
-  left: 1px;
-  right: 1px;
-  top: 0;
-  height: 100%;
-  border-radius: 5px;
-  background: var(--minimap-thumb-background);
-  border: 1px solid var(--minimap-thumb-border);
-  pointer-events: none; /* the strip owns all pointer logic */
-  transition: top 140ms ease-out, height 140ms ease-out,
-    background-color 140ms ease-out;
-}
-
-/* When the thread fits entirely within the panel, the handle becomes
-   subtly dim so it doesn't compete with the visible content. */
-.conversation-minimap.mm-handle--no-scroll .mm-handle {
-  opacity: 0.3;
-}
-.conversation-minimap.mm-handle--no-scroll:hover .mm-handle {
-  opacity: 0.6;
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	height: 100%;
+	background: var(--minimap-thumb-background);
+	opacity: 0.4;
+	border: 1px solid var(--minimap-thumb-border);
+	transition: opacity 140ms ease-out;
 }
 
 .conversation-minimap:hover .mm-handle,
 .conversation-minimap.is-dragging .mm-handle {
-  background: var(--minimap-thumb-hover_background);
+	/*background: var(--minimap-thumb-hover_background);*/
+	opacity: 0.8;
+}
+.conversation-minimap.is-hover .mm-handle {
+	background: var(--minimap-thumb-background);
+	/*opacity: 0.5;*/
 }
 
 /* Inward-pointing chevron that signals the strip can be expanded on hover. */
 .conversation-minimap .mm-chevron {
-  position: absolute;
-  top: 50%;
-  right: calc(100% + 10px);
-  transform: translateY(-50%);
-  color: var(--text-muted);
-  opacity: 0;
-  transition: opacity 200ms ease-out;
-  pointer-events: none;
+	position: absolute;
+	top: 50%;
+	right: calc(100% + 10px);
+	transform: translateY(-50%);
+	color: var(--text-muted);
+	opacity: 0;
+	transition: opacity 200ms ease-out;
+	pointer-events: none;
 }
 .conversation-minimap:hover .mm-chevron {
-  opacity: 0.5;
+	opacity: 0.5;
 }
 @media (max-width: 360px) {
-  .conversation-minimap .mm-chevron {
-    right: calc(100% + 6px);
-  }
+	.conversation-minimap .mm-chevron {
+		 right: calc(100% + 6px);
+	}
 }
 
 /* No interpolation while scrubbing — the handle must track 1:1 */
 .conversation-minimap.is-dragging .mm-track,
 .conversation-minimap.is-dragging .mm-block,
 .conversation-minimap.is-dragging .mm-handle {
-  transition: none;
+	transition: none;
 }
 
 /* Hover overview label, floating to the left of the strip */
 .conversation-minimap .mm-label {
-  position: absolute;
-  right: calc(100% + 8px);
-  top: 0;
-  width: max-content;
-  max-width: 240px;
-  transform: translateY(-50%);
-  padding: 4px 7px;
-  border-radius: 5px;
-  background: var(--elevated_surface-background);
-  border: 1px solid var(--border);
-  box-shadow: 0 4px 14px rgb(0 0 0 / 12%);
-  font-size: 10px;
-  line-height: 1.45;
-  color: var(--text-muted);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 150ms ease-out;
+	position: absolute;
+	right: calc(100% + 8px);
+	top: 0;
+	width: max-content;
+	max-width: 240px;
+	transform: translateY(-50%);
+	padding: 4px 7px;
+	border-radius: 5px;
+	background: var(--elevated_surface-background);
+	border: 1px solid var(--border);
+	box-shadow: 0 4px 14px rgb(0 0 0 / 12%);
+	font-size: 10px;
+	line-height: 1.45;
+	color: var(--text-muted);
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 150ms ease-out;
 }
 
 .conversation-minimap.is-hover .mm-label {
-  opacity: 1;
+	opacity: 1;
 }
 
 .conversation-minimap .mm-label__title {
-  display: block;
-  color: var(--text);
-  font-weight: 600;
+	display: block;
+	color: var(--text);
+	font-weight: 600;
 }
 
 /* Layout changes */
