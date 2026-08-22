@@ -148,26 +148,6 @@ body {
 	/*opacity: 0.5;*/
 }
 
-/* Inward-pointing chevron that signals the strip can be expanded on hover. */
-.conversation-minimap .mm-chevron {
-	position: absolute;
-	top: 50%;
-	right: calc(100% + 10px);
-	transform: translateY(-50%);
-	color: var(--text-muted);
-	opacity: 0;
-	transition: opacity 200ms ease-out;
-	pointer-events: none;
-}
-.conversation-minimap:hover .mm-chevron {
-	opacity: 0.5;
-}
-@media (max-width: 360px) {
-	.conversation-minimap .mm-chevron {
-		 right: calc(100% + 6px);
-	}
-}
-
 /* No interpolation while scrubbing — the handle must track 1:1 */
 .conversation-minimap.is-dragging .mm-track,
 .conversation-minimap.is-dragging .mm-block,
