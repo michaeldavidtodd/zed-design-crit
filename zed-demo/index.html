@@ -12,11 +12,11 @@
 	<body style="padding: 0">
 		<main class="demo-col" style="height: 100dvh; overflow: hidden; padding: 1rem">
 			<!--
-        Demo container copied from zed.dev.
-        - data-ui      marks the major UI regions
-        - data-project / data-thread / data-tab label the repeated items
-        - data-demo*   mark the elements animated by demo.js
-      -->
+	        Demo container copied from zed.dev.
+	        - data-ui      marks the major UI regions
+	        - data-project / data-thread / data-tab label the repeated items
+	        - data-demo*   mark the elements animated by demo.js
+	      -->
 			<div data-ui="shell" id="theme-preview-shell" class="zedmono_68b2ac9d-module__4lpCoG__variable plexsans_ddf414f9-module__6Pd3rq__variable theme-preview font-plexSans size-full flex-1 flex min-w-0 border-1 border-(--border) rounded-lg overflow-hidden ring ring-offgray-200/60 dark:ring-offgray-200/40 bg-(--background) text-(--text) shadow-offgray-500/20 dark:shadow-black/20">
 				<div data-inspector-target="true" data-ui="project-panel" class="relative flex flex-col w-64 bg-(--panel-background) w-48">
 					<div data-ui="title-strip" class="shrink-0 flex size-full flex-col overflow-hidden bg-(--title-bar-background) border-r border-(--border)">
@@ -981,7 +981,9 @@
 				<div data-ui="main-window" class="flex flex-col size-full min-w-0">
 					<div data-inspector-target="true" data-ui="title-bar" class="flex title-status-bar-height shrink-0 items-center border-b bg-(--title_bar-background) border-(--border) pl-1">
 						<div class="flex items-center">
-							<button data-inspector-target="true" type="button" class="select-none inline-flex items-center justify-center gap-1 whitespace-nowrap rounded tracking-tight text-(--text) disabled:text-(--text-disabled)! disabled:cursor-not-allowed [&amp;_svg:not([class*=&#39;size-&#39;])]:size-3 [&amp;:not([class*=&#39;text-&#39;])_svg]:text-(--icon) hover:[&amp;_svg]:text-(--icon) disabled:hover:[&amp;_svg]:text-(--icon-disabled) border border-transparent bg-(--ghost_element-background) hover:bg-(--ghost_element-hover) disabled:bg-(--ghost_element-disabled) text-[11px] px-1 py-px">zed</button>
+							<button data-inspector-target="true" type="button" class="select-none inline-flex items-center justify-center gap-1 whitespace-nowrap rounded tracking-tight text-(--text) disabled:text-(--text-disabled)! disabled:cursor-not-allowed [&amp;_svg:not([class*=&#39;size-&#39;])]:size-3 [&amp;:not([class*=&#39;text-&#39;])_svg]:text-(--icon) hover:[&amp;_svg]:text-(--icon) disabled:hover:[&amp;_svg]:text-(--icon-disabled) border border-transparent bg-(--ghost_element-background) hover:bg-(--ghost_element-hover) disabled:bg-(--ghost_element-disabled) text-[11px] px-1 py-px">
+								zed
+							</button>
 							<button data-inspector-target="true" type="button" class="select-none inline-flex items-center justify-center gap-1 whitespace-nowrap rounded tracking-tight disabled:text-(--text-disabled)! disabled:cursor-not-allowed [&amp;_svg:not([class*=&#39;size-&#39;])]:size-3 [&amp;:not([class*=&#39;text-&#39;])_svg]:text-(--icon) hover:[&amp;_svg]:text-(--icon) disabled:hover:[&amp;_svg]:text-(--icon-disabled) border border-transparent bg-(--ghost_element-background) hover:bg-(--ghost_element-hover) disabled:bg-(--ghost_element-disabled) text-[11px] px-1 py-px text-(--text-muted)">
 								<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
 									<path d="M6.81506 7.834L11.3571 3.29195" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -1013,7 +1015,7 @@
 						<div data-inspector-target="true" data-ui="agent-panel" class="relative flex flex-col w-64 bg-(--panel-background) w-92 border-r border-(--border)">
 							<div class="size-full flex flex-col overflow-clip">
 								<div data-ui="agent-panel-header" class="tab-bar-height w-full flex items-center justify-between border-b border-(--border) pl-1.5 pr-0.5">
-									<span class="select-none truncate text-[11px] font-medium text-(--text)">Add AccessKit support to GPUI elements</span>
+									<span class="select-none truncate text-[11px] font-medium text-(--text)">Explore minimap for agent conversations</span>
 									<div class="flex items-center gap-px">
 										<button data-inspector-target="true" type="button" aria-label="New thread" class="select-none inline-flex items-center justify-center gap-1 whitespace-nowrap rounded tracking-tight text-(--text) disabled:text-(--text-disabled)! disabled:cursor-not-allowed [&amp;_svg:not([class*=&#39;size-&#39;])]:size-3 [&amp;:not([class*=&#39;text-&#39;])_svg]:text-(--icon) hover:[&amp;_svg]:text-(--icon) disabled:hover:[&amp;_svg]:text-(--icon-disabled) border border-transparent bg-(--ghost_element-background) hover:bg-(--ghost_element-hover) disabled:bg-(--ghost_element-disabled) text-xs size-5 p-px">
 											<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus">
@@ -1040,7 +1042,9 @@
 								</div>
 								<div data-ui="conversation" class="flex-1 overflow-y-auto p-1.5">
 									<div class="flex flex-col gap-3">
-										<div data-demo="user" class="p-1.5 text-[11px] text-(--text) border border-(--border) shadow rounded-sm bg-(--editor-background)">I want to add AccessKit support to GPUI so screen readers can traverse the element tree. Can you start by figuring out where the accessibility tree should be built and how elements currently expose their roles?</div>
+										<!-- Turn 1: User initial request -->
+										<div data-demo-turn="1" data-demo="user" class="p-1.5 text-[11px] text-(--text) border border-(--border) shadow rounded-sm bg-(--editor-background)">Let's explore using GPUI to add a minimap to agent conversations. First, let's check what existing patterns might be relevant for this.</div>
+										<!-- Turn 1: Agent tool calls + reply -->
 										<div class="flex flex-col gap-1">
 											<div data-demo-tool class="flex items-center gap-1.5 px-1.5 py-0.5">
 												<span class="flex shrink-0 text-(--icon-muted) [&amp;_svg]:size-2.5 opacity-70">
@@ -1049,7 +1053,7 @@
 														<path d="M13 13L10.4138 10.4138M3 7.31034C3 4.92981 4.92981 3 7.31034 3C9.6909 3 11.6207 4.92981 11.6207 7.31034C11.6207 9.6909 9.6909 11.6207 7.31034 11.6207C4.92981 11.6207 3 9.6909 3 7.31034Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
 													</svg>
 												</span>
-												<span class="truncate text-[10px] text-(--text-muted)">Read crates/gpui/src/element.rs</span>
+												<span class="truncate text-[10px] text-(--text-muted)">Search for minimap component in crates/gpui/src/components/</span>
 											</div>
 											<div data-demo-tool class="flex items-center gap-1.5 px-1.5 py-0.5">
 												<span class="flex shrink-0 text-(--icon-muted) [&amp;_svg]:size-2.5 opacity-70">
@@ -1058,7 +1062,7 @@
 														<path d="M13 13L10.4138 10.4138M3 7.31034C3 4.92981 4.92981 3 7.31034 3C9.6909 3 11.6207 4.92981 11.6207 7.31034C11.6207 9.6909 9.6909 11.6207 7.31034 11.6207C4.92981 11.6207 3 9.6909 3 7.31034Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
 													</svg>
 												</span>
-												<span class="truncate text-[10px] text-(--text-muted)">Search "accessibility" in crates/gpui/</span>
+												<span class="truncate text-[10px] text-(--text-muted)">Read existing minimap in crates/gpui/src/minimap.rs</span>
 											</div>
 											<div data-demo-tool class="flex items-center gap-1.5 px-1.5 py-0.5">
 												<span class="flex shrink-0 text-(--icon-muted) [&amp;_svg]:size-2.5 opacity-70">
@@ -1067,9 +1071,114 @@
 														<path d="M13 13L10.4138 10.4138M3 7.31034C3 4.92981 4.92981 3 7.31034 3C9.6909 3 11.6207 4.92981 11.6207 7.31034C11.6207 9.6909 9.6909 11.6207 7.31034 11.6207C4.92981 11.6207 3 9.6909 3 7.31034Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
 													</svg>
 												</span>
-												<span class="truncate text-[10px] text-(--text-muted)">List crates/gpui/src/platform/</span>
+												<span class="truncate text-[10px] text-(--text-muted)">List agent conversation component files</span>
 											</div>
-											<div data-demo-reply class="px-2 py-1 text-[11px] leading-relaxed text-(--text)">Let me look at the GPUI element trait and the window's paint cycle to understand where we can hook into the tree. I'll also check if there's any existing accessibility scaffolding.</div>
+											<div data-demo-reply class="px-2 py-1 text-[11px] leading-relaxed text-(--text)">Good question. Here's what I found: GPUI already has a minimap component for editors (minimap.rs), which renders a scaled-down view of content using <code>&lt;rect&gt;</code> elements on a canvas. The agent panel uses a flex-based conversation layout — messages are rendered as discrete <code>&lt;div&gt;</code> blocks with border/shadow styling. The key observation is that the agent panel's conversation area is already scrollable (`overflow-y-auto`), so a minimap overlay could sit in the same righthand gutter as the editor. I'd approach this with an absolutely positioned overlay div along the right edge (width ~60px) that renders scaled thumbnails of the visible conversation region.</div>
+										</div>
+										<!-- Turn 2: User follow-up -->
+										<div data-demo-turn="2" data-demo="user" class="p-1.5 text-[11px] text-(--text) border border-(--border) shadow rounded-sm bg-(--editor-background)">That's a strong start. Let's think about what should the minimap show — just message blocks or also the tool call expansions and collapsed sections? And what about the composer at the bottom?</div>
+										<!-- Turn 2: Agent tool calls + reply -->
+										<div class="flex flex-col gap-1">
+											<div data-demo-tool class="flex items-center gap-1.5 px-1.5 py-0.5">
+												<span class="flex shrink-0 text-(--icon-muted) [&amp;_svg]:size-2.5 opacity-70">
+													<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+														<path d="M13 13L10.4138 10.4138ZM3 7.31034C3 4.92981 4.92981 3 7.31034 3C9.6909 3 11.6207 4.92981 11.6207 7.31034C11.6207 9.6909 9.6909 11.6207 7.31034 11.6207C4.92981 11.6207 3 9.6909 3 7.31034Z" fill="currentColor" fill-opacity="0.15"></path>
+														<path d="M13 13L10.4138 10.4138M3 7.31034C3 4.92981 4.92981 3 7.31034 3C9.6909 3 11.6207 4.92981 11.6207 7.31034C11.6207 9.6909 9.6909 11.6207 7.31034 11.6207C4.92981 11.6207 3 9.6909 3 7.31034Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+													</svg>
+												</span>
+												<span class="truncate text-[10px] text-(--text-muted)">Read conversation rendering code in agents/src/</span>
+											</div>
+											<div data-demo-tool class="flex items-center gap-1.5 px-1.5 py-0.5">
+												<span class="flex shrink-0 text-(--icon-muted) [&amp;_svg]:size-2.5 opacity-70">
+													<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+														<path d="M13 13L10.4138 10.4138ZM3 7.31034C3 4.92981 4.92981 3 7.31034 3C9.6909 3 11.6207 4.92981 11.6207 7.31034C11.6207 9.6909 9.6909 11.6207 7.31034 11.6207C4.92981 11.6207 3 9.6909 3 7.31034Z" fill="currentColor" fill-opacity="0.15"></path>
+														<path d="M13 13L10.4138 10.4138M3 7.31034C3 4.92981 4.92981 3 7.31034 3C9.6909 3 11.6207 4.92981 11.6207 7.31034C11.6207 9.6909 9.6909 11.6207 7.31034 11.6207C4.92981 11.6207 3 9.6909 3 7.31034Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+													</svg>
+												</span>
+												<span class="truncate text-[10px] text-(--text-muted)">Measure composer height in panel layout</span>
+											</div>
+											<div data-demo-tool class="flex items-center gap-1.5 px-1.5 py-0.5">
+												<span class="flex shrink-0 text-(--icon-muted) [&amp;_svg]:size-2.5 opacity-70">
+													<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+														<path d="M13 13L10.4138 10.4138ZM3 7.31034C3 4.92981 4.92981 3 7.31034 3C9.6909 3 11.6207 4.92981 11.6207 7.31034C11.6207 9.6909 9.6909 11.6207 7.31034 11.6207C4.92981 11.6207 3 9.6909 3 7.31034Z" fill="currentColor" fill-opacity="0.15"></path>
+														<path d="M13 13L10.4138 10.4138M3 7.31034C3 4.92981 4.92981 3 7.31034 3C9.6909 3 11.6207 4.92981 11.6207 7.31034C11.6207 9.6909 9.6909 11.6207 7.31034 11.6207C4.92981 11.6207 3 9.6909 3 7.31034Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+													</svg>
+												</span>
+												<span class="truncate text-[10px] text-(--text-muted)">Check collapsed tool call visual states</span>
+											</div>
+											<div data-demo-reply class="px-2 py-1 text-[11px] leading-relaxed text-(--text)">Several important considerations here: (1) Message blocks are the primary navigation surface — they show user prompts, agent replies, and provide visual anchors. (2) Tool call rows are compact (10px font, single line) and nested under their message — I'd render them as sub-blocks with slightly lighter fill to show the hierarchy. (3) The composer is fixed at 100px height with `resize-none`, so it's a static region. The minimap should exclude it from rendering but the scroll indicator must still track its bottom boundary. I'd also factor in whether a conversation has been expanded fully — tool calls have a chevron to expand/collapse, and the minimap should reflect this state to help users understand what content they've already explored.</div>
+										</div>
+										<!-- Turn 3: User follow-up -->
+										<div data-demo-turn="3" data-demo="user" class="p-1.5 text-[11px] text-(--text) border border-(--border) shadow rounded-sm bg-(--editor-background)">Nice breakdown. What about interaction design — when you click on the minimap handle, what should happen? And how do you indicate the scroll position when the conversation is very long (50+ messages)?</div>
+										<!-- Turn 3: Agent tool calls + reply -->
+										<div class="flex flex-col gap-1">
+											<div data-demo-tool class="flex items-center gap-1.5 px-1.5 py-0.5">
+												<span class="flex shrink-0 text-(--icon-muted) [&amp;_svg]:size-2.5 opacity-70">
+													<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+														<path d="M13 13L10.4138 10.4138ZM3 7.31034C3 4.92981 4.92981 3 7.31034 3C9.6909 3 11.6207 4.92981 11.6207 7.31034C11.6207 9.6909 9.6909 11.6207 7.31034 11.6207C4.92981 11.6207 3 9.6909 3 7.31034Z" fill="currentColor" fill-opacity="0.15"></path>
+														<path d="M13 13L10.4138 10.4138M3 7.31034C3 4.92981 4.92981 3 7.31034 3C9.6909 3 11.6207 4.92981 11.6207 7.31034C11.6207 9.6909 9.6909 11.6207 7.31034 11.6207C4.92981 11.6207 3 9.6909 3 7.31034Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+													</svg>
+												</span>
+												<span class="truncate text-[10px] text-(--text-muted)">Study minimap click behavior in editors</span>
+											</div>
+											<div data-demo-tool class="flex items-center gap-1.5 px-1.5 py-0.5">
+												<span class="flex shrink-0 text-(--icon-muted) [&amp;_svg]:size-2.5 opacity-70">
+													<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+														<path d="M13 13L10.4138 10.4138ZM3 7.31034C3 4.92981 4.92981 3 7.31034 3C9.6909 3 11.6207 4.92981 11.6207 7.31034C11.6207 9.6909 9.6909 11.6207 7.31034 11.6207C4.92981 11.6207 3 9.6909 3 7.31034Z" fill="currentColor" fill-opacity="0.15"></path>
+														<path d="M13 13L10.4138 10.4138M3 7.31034C3 4.92981 4.92981 3 7.31034 3C9.6909 3 11.6207 4.92981 11.6207 7.31034C11.6207 9.6909 9.6909 11.6207 7.31034 11.6207C4.92981 11.6207 3 9.6909 3 7.31034Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+													</svg>
+												</span>
+												<span class="truncate text-[10px] text-(--text-muted)">Analyze scroll position math in scroll events</span>
+											</div>
+											<div data-demo-tool class="flex items-center gap-1.5 px-1.5 py-0.5">
+												<span class="flex shrink-0 text-(--icon-muted) [&amp;_svg]:size-2.5 opacity-70">
+													<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+														<path d="M13 13L10.4138 10.4138ZM3 7.31034C3 4.92981 4.92981 3 7.31034 3C9.6909 3 11.6207 4.92981 11.6207 7.31034C11.6207 9.6909 9.6909 11.6207 7.31034 11.6207C4.92981 11.6207 3 9.6909 3 7.31034Z" fill="currentColor" fill-opacity="0.15"></path>
+														<path d="M13 13L10.4138 10.4138M3 7.31034C3 4.92981 4.92981 3 7.31034 3C9.6909 3 11.6207 4.92981 11.6207 7.31034C11.6207 9.6909 9.6909 11.6207 7.31034 11.6207C4.92981 11.6207 3 9.6909 3 7.31034Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+													</svg>
+												</span>
+												<span class="truncate text-[10px] text-(--text-muted)">Design overview screen screenshot in GPUI</span>
+											</div>
+											<div data-demo-reply class="px-2 py-1 text-[11px] leading-relaxed text-(--text)">Here's a concrete interaction model: the minimap handle is a resizable 60×24 px strip along the right edge. Clicking and dragging it scrolls the conversation to the corresponding position — I'd use a simple offset ratio: `(dragY / panelHeight) * totalScrollableHeight`. For the handle width, it should be `(visibleHeight / totalHeight) * panelHeight` — so at 50+ messages (say 2000px of content in a 400px panel), the handle would be ~100px wide showing roughly a 20% viewport. I'd add a hover state that expands the handle to 100px with a tooltip: clicking the handle locks it open and shows a larger preview overlay (like VS Code's minimap). For very long conversations, I'd also add a faint outline of all message blocks inside the handle to provide visual context — just shadow shapes at the correct relative positions, colored by message type (blue for agent, gray for user, subtle gray for tool calls). A second interaction: clicking anywhere on the minimap scrollbar thumb-area (not the handle) jumps the scroll position directly. This covers: scroll-jump (click on bar), scroll-drag (drag handle), detail view (hover handle), and quick-peek (hover handle → shows outline overlay).</div>
+										</div>
+										<!-- Turn 4: User follow-up -->
+										<div data-demo-turn="4" data-demo="user" class="p-1.5 text-[11px] text-(--text) border border-(--border) shadow rounded-sm bg-(--editor-background)">This is looking good. Let's talk edge cases: what happens when the conversation is shorter than the panel (no scroll needed), what about when tool calls expand and change layout height, and can you sketch the styles for the handle and overview?</div>
+										<!-- Turn 4: Agent tool calls + reply -->
+										<div class="flex flex-col gap-1">
+											<div data-demo-tool class="flex items-center gap-1.5 px-1.5 py-0.5">
+												<span class="flex shrink-0 text-(--icon-muted) [&amp;_svg]:size-2.5 opacity-70">
+													<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+														<path d="M13 13L10.4138 10.4138ZM3 7.31034C3 4.92981 4.92981 3 7.31034 3C9.6909 3 11.6207 4.92981 11.6207 7.31034C11.6207 9.6909 9.6909 11.6207 7.31034 11.6207C4.92981 11.6207 3 9.6909 3 7.31034Z" fill="currentColor" fill-opacity="0.15"></path>
+														<path d="M13 13L10.4138 10.4138M3 7.31034C3 4.92981 4.92981 3 7.31034 3C9.6909 3 11.6207 4.92981 11.6207 7.31034C11.6207 9.6909 9.6909 11.6207 7.31034 11.6207C4.92981 11.6207 3 9.6909 3 7.31034Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+													</svg>
+												</span>
+												<span class="truncate text-[10px] text-(--text-muted)">Check scroll state logic in overflow handling</span>
+											</div>
+											<div data-demo-tool class="flex items-center gap-1.5 px-1.5 py-0.5">
+												<span class="flex shrink-0 text-(--icon-muted) [&amp;_svg]:size-2.5 opacity-70">
+													<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+														<path d="M13 13L10.4138 10.4138ZM3 7.31034C3 4.92981 4.92981 3 7.31034 3C9.6909 3 11.6207 4.92981 11.6207 7.31034C11.6207 9.6909 9.6909 11.6207 7.31034 11.6207C4.92981 11.6207 3 9.6909 3 7.31034Z" fill="currentColor" fill-opacity="0.15"></path>
+														<path d="M13 13L10.4138 10.4138M3 7.31034C3 4.92981 4.92981 3 7.31034 3C9.6909 3 11.6207 4.92981 11.6207 7.31034C11.6207 9.6909 9.6909 11.6207 7.31034 11.6207C4.92981 11.6207 3 9.6909 3 7.31034Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+													</svg>
+												</span>
+												<span class="truncate text-[10px] text-(--text-muted)">Analyze layout shift when tool calls expand</span>
+											</div>
+											<div data-demo-tool class="flex items-center gap-1.5 px-1.5 py-0.5">
+												<span class="flex shrink-0 text-(--icon-muted) [&amp;_svg]:size-2.5 opacity-70">
+													<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+														<path d="M13 13L10.4138 10.4138ZM3 7.31034C3 4.92981 4.92981 3 7.31034 3C9.6909 3 11.6207 4.92981 11.6207 7.31034C11.6207 9.6909 9.6909 11.6207 7.31034 11.6207C4.92981 11.6207 3 9.6909 3 7.31034Z" fill="currentColor" fill-opacity="0.15"></path>
+														<path d="M13 13L10.4138 10.4138M3 7.31034C3 4.92981 4.92981 3 7.31034 3C9.6909 3 11.6207 4.92981 11.6207 7.31034C11.6207 9.6909 9.6909 11.6207 7.31034 11.6207C4.92981 11.6207 3 9.6909 3 7.31034Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+													</svg>
+												</span>
+												<span class="truncate text-[10px] text-(--text-muted)">Sketch UI for handle hover states</span>
+											</div>
+											<div data-demo-reply class="px-2 py-1 text-[11px] leading-relaxed text-(--text)">Excellent edge case questions. Here's how I'd handle each: (1) Short conversations (no scroll needed): the minimap stays visible but the handle spans the full height of the panel and is not draggable — it's semi-transparent (10-15%) so it reads as "available but not needed." Hover state still shows the overview overlay. (2) Tool call expansion: this is where layout shifts matter. When a tool call row expands, the content grows and the scroll height changes. I'd debounce the handle width recalculation at ~100ms and use CSS transitions (`transition: all 0.2s ease`) for smooth animation rather than jumpy jumps. If a user is actively dragging when expansion occurs, I'd pause the drag state and resume after the layout settles. (3) Styles — I'd propose this token set: handle normal state: `bg: panel-overlay-background (e.g. 5% opaque), border: none`. Handle hover: `bg: panel-overlay-background (15% opaque), border-right: 1px solid border-variant`. Handle active/drag: `bg: panel-overlay-hover, cursor: grabbing, border-right: 1px solid border-focused`. Handle overlay: `min-h-20 max-h-full rounded-l-md bg-panel-overlay-background shadow-sm backdrop-blur-sm`. Overview blocks within handle: `w-full rounded-sm`, user blocks: `bg-text (8% opacity)`, agent blocks: `bg-text-accent (15% opacity)`, tool calls: `bg-text-muted (5% opacity)`. The overall container: `absolute right-0 top-0 bottom-0 w-14 bg-ghost-element-background/5 border-l border-border/10` — thin enough not to distract, visible enough to discover. A small chevron indicator on the left edge of the handle points inward, signaling the handle can be expanded. Quick peek overlay appears at hover with a brief transition: opacity 0 → 100% over 150ms, and collapses back over 200ms on mouse out.</div>
+										</div>
+										<!-- Turn 5: User follow-up -->
+										<div data-demo-turn="5" data-demo="user" class="p-1.5 text-[11px] text-(--text) border border-(--border) shadow rounded-sm bg-(--editor-background)">Perfect. I think we have a solid design. Can you summarize the approach and note any follow-ups for implementation?</div>
+										<!-- Turn 5: Agent reply -->
+										<div class="flex flex-col gap-1">
+											<div data-demo-reply class="px-2 py-1 text-[11px] leading-relaxed text-(--text)">Summary: We're adding an absolutely-positioned minimap overlay (60px wide) along the right edge of the agent panel conversation. It renders scaled message blocks showing content hierarchy — wider handle when scrolled far down, full-height when at top. Interactions: drag handle to scroll, click handle area to jump, hover to expand with overview overlay. Edge cases covered: short conversations (thin handle), layout shifts from expanded tool calls (debounced recalculation with smooth CSS transitions). Follow-ups: (a) estimate GPUI component implementation effort, (b) prototype the overview overlay rendering approach (canvas vs elements), (c) consider accessibility — keyboard navigation through the minimap, (d) design a compact mode toggle for ultra-narrow panel widths, (e) explore whether tool call collapse state should persist when scrolling past (for quick context). Would you like to continue with any of these?</div>
 										</div>
 									</div>
 								</div>
@@ -1504,7 +1613,6 @@
 					</div>
 				</div>
 			</div>
-
 			<p class="demo-hint">
 				Press
 				<kbd>R</kbd>
