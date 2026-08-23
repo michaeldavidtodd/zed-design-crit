@@ -87,10 +87,13 @@ body {
 	z-index: 10;
 	/*background: var(--panel-background);*/
 	/*border-left: 1px solid var(--border);*/
-	cursor: pointer;
+	cursor: grab;
 	touch-action: none;
 	user-select: none;
 	transition: width 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+.conversation-minimap:active {
+	cursor: grabbing;
 }
 
 /* Hover: expand into a zoomed overview of the thread */
@@ -115,6 +118,7 @@ body {
 	border-radius: 3px;
 	inset: 0 3px;
 	box-shadow: 0 1.5px 1.5px 0 rgba(0,0,0,.1);
+	cursor: pointer;
 }
 
 .conversation-minimap.is-hover .mm-block {
@@ -194,6 +198,7 @@ body {
 	height: 100%;
 	background: var(--scrollbar-thumb-background);
 	transition: opacity 140ms ease-out;
+	pointer-events: none;
 }
 
 .conversation-minimap:hover .mm-handle,
@@ -246,7 +251,7 @@ body {
 
 /* Layout changes */
 [data-ui="main-window-body"] {
-	gap: .5rem;
+	gap: 4px;
 }
 [data-ui="title-bar"] {
 	border-bottom: 0;
@@ -259,7 +264,7 @@ body {
 [data-ui="editor-terminal"] {
 	display: flex;
 	background: var(--background);
-	gap: .5rem;
+	gap: 4px;
 }
 [data-ui="editor"] {
 	border-bottom: 1px solid var(--border);
@@ -272,7 +277,7 @@ body {
 	border-bottom: 1px solid var(--border);
 }
 [data-ui="status-bar"] {
-	border-top: 0;
+	height: 26px;
 }
 
 /* Thread Divider */
