@@ -300,3 +300,12 @@ hr.divider {
 .icon-compaction {
 	transform: translateY(-0.25px) translateX(1px);
 }
+
+[data-ui="md-preview"] article {
+	max-width: 788px;
+	margin: 0 auto;
+}
+[data-ui="md-preview"] h3 {
+	font-size: 16px;
+	line-height: 1.45;
+}
