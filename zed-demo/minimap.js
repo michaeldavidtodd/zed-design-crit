@@ -252,19 +252,21 @@
   });
 
   function updateLabel(y) {
-    label.style.top = clamp(y, 14, stripHeight() - 14) + "px";
     const docY = y / scale;
     const hit = entries.find(
       (en) => docY >= en.rawTop && docY < en.rawTop + Math.max(1, en.rawH)
     );
     if (hit && TYPE_NAMES[hit.type]) {
-      const pct = maxScroll === 0 ? 100 : Math.round((hit.rawTop / contentH) * 100);
-      const below = contentH - hit.rawTop - hit.rawH;
-      const belowPx = Math.round(below);
-      labelTitle.textContent =
-        "Turn " + hit.turn + " · " + TYPE_NAMES[hit.type] + " · " + pct + "% down";
-      labelText.textContent = hit.summary + (belowPx > 0 ? " · " + belowPx + "px below" : " · end of thread");
+      labelTitle.textContent = "Turn " + hit.turn + " · " + TYPE_NAMES[hit.type];
+      // Milestones are fully described by the title; don't repeat the word
+      // in the body.
+      labelText.textContent = hit.type.startsWith("checkpoint") ? "" : hit.summary;
       label.style.display = "";
+      // The label is centered on the pointer (translateY(-50%)); keep at
+      // least 2px of gap between the label edge and the strip edge so it
+      // never clips.
+      const h = label.offsetHeight;
+      label.style.top = clamp(y, 2 + h / 2, stripHeight() - 2 - h / 2) + "px";
     } else {
       labelTitle.textContent = "";
       labelText.textContent = "";
