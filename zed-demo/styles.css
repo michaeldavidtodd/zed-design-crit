@@ -102,7 +102,7 @@ body {
 /* Scaled message blocks (one per message/tool row/reply) */
 .conversation-minimap .mm-track {
 	position: absolute;
-	inset: 0px;
+	inset: 4px 0;
 	transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -113,15 +113,15 @@ body {
 .conversation-minimap .mm-block {
 	position: absolute;
 	border-radius: 3px;
+	inset: 0 3px;
+	box-shadow: 0 1.5px 1.5px 0 rgba(0,0,0,.1);
 }
 
 .conversation-minimap.is-hover .mm-block {
-	box-shadow: 0 1.5px 1.5px 0 rgba(0,0,0,.1);
 }
 
 /* Full-width blocks with 1px margin — colors match thread */
 .conversation-minimap .mm-block--user {
-	inset: 0 2px;
 	background: var(--editor-background);
 	border: 1px solid var(--border);
 	transition: border-color ease 150ms;
@@ -130,18 +130,16 @@ body {
 	border-color: var(--text);
 }
 
-.conversation-minimap .mm-block--agent {
-	inset: 0 2px;
+/*.conversation-minimap .mm-block--agent {
 	background: var(--text);
 	border: 1px solid var(--border);
 	opacity: 0.3;
 }
 
 .conversation-minimap .mm-block--tool {
-	inset: 0 2px;
 	background: var(--text-muted);
 	opacity: 0.3;
-}
+}*/
 
 /* Checkpoint marker — dot when collapsed, icon when expanded.
  * The .mm-milestone container is a fixed-size box so dot and icon can be
