@@ -1437,9 +1437,9 @@
 												<p class="mb-4">This document outlines suggested UI changes to Zed based on the question "What are your ideas to improve Zed's design?"</p>
 												<p class="mb-4">The following design recommendations represent critique by a design engineer with deep experience in software UI, framed as potential real-world UI modifications to Zed's IDE with rationale. They are practical and implementable strategies aimed to produce meaningful UX improvements that also respect the existing design system.</p>
 												<h2 class="text-lg font-semibold tracking-tight border-b border-(--border) pb-1 mb-3">Panel Layout — hierarchy, proximity, &amp; gutters</h2>
-												<p class="mb-4">The human brain responds to several visual cues such as size, placement, and proximity to interpret relationships between UI elements. This set of recommendations aim to strengthen visual relationships with directly-related panels while giving small visual breaks between tangentially-related panels to lightly reduce visual cognitive load on users.</p>
+												<p class="mb-4">The human brain responds to several visual cues such as size, placement, and proximity to interpret relationships between UI elements. This set of recommendations aims to strengthen visual relationships with directly-related panels while providing small visual breaks between tangentially-related panels to lightly reduce users' visual cognitive load.</p>
 												<h3 class="font-semibold tracking-tight border-b border-(--border) pb-1 mb-3">Gutters</h3>
-												<p class="font-semibold mt-4 mb-2">Painpoints</p>
+												<p class="font-semibold mt-4 mb-2">Pain Points</p>
 												<p class="mb-4">IDEs commonly use dense multi-panel layouts without the use of gutters, optimizing for screen real estate. While this may generally not be intimidating or unfriendly to Zed's core audience of technical users like software engineers, it does result in less clear spatial relationships between panels.</p>
 												<p class="font-semibold mt-4 mb-2">Proposed solution</p>
 												<p class="mb-4">Add a small gutter (~4px) between indirectly-related panels to provide just enough breathing room to help establish clearer visual hierarchy. Example locations:</p>
@@ -1451,7 +1451,7 @@
 												<p class="mb-4">With gutters applied, horizontal borders on title and status bars should be removed to avoid segmenting gutters where they meet other elements with the same background color. This helps those spaces visually connect more fluidly.</p>
 												<p class="mb-4 italic">Final consideration: Allowing users to customize visual treatment like fonts and panel placement is a clear design value for Zed. To align with that value, gutters could be an optional config under Settings / Panels.</p>
 												<h3 class="font-semibold tracking-tight border-b border-(--border) pb-1 mb-3">Hierarchy</h3>
-												<p class="font-semibold mt-4 mb-2">Painpoints</p>
+												<p class="font-semibold mt-4 mb-2">Pain Points</p>
 												<p class="mb-4">After adding gutters between panels and reviewing the resulting layout relationships, a new problem emerges. Segments that share the same background color, along with dividing borders, suggest the following high-level 2-group division:</p>
 												<ul class="space-y-1 pl-5 list-disc mb-4">
 													<li>search bar for threads + thread list</li>
@@ -1459,11 +1459,11 @@
 												</ul>
 												<p class="mb-4">The result is a conflict with the visual separation the gutters were meant to provide between active thread and everything to the right of it.</p>
 												<p class="font-semibold mt-4 mb-2">Proposed solution</p>
-												<p class="mb-4">Move the thread search bar into the thread list. This reinforces its direct relationship with that panel while allowing the title bar to become a single unified element above all panels, avoiding inferring segmentation with the panels themselves.</p>
-												<p class="mb-4">Bonus advantage: Currently, the thread list panel cannot be relocated while the active thread panel can. This is likely a dependency on the search bar directly above in the title bar. With the search bar incorporated directly into the thread panel, it could be free to move with the active thread panel such that both are treated as one unified panel set.</p>
+												<p class="mb-4">Move the thread search bar into the thread list. This reinforces its direct relationship with that panel while allowing the title bar to become a single unified element above all panels, avoiding implying segmentation within the panels themselves.</p>
+												<p class="mb-4">Bonus advantage: Currently, the thread list panel cannot be relocated while the active thread panel can. This is likely a dependency on the search bar directly above in the title bar. With the search bar incorporated directly into the thread panel, it could be freed to move with the active thread panel such that both are treated as one unified panel set.</p>
 												<h2 class="text-lg font-semibold tracking-tight border-b border-(--border) pb-1 mb-3">Thread minimap — quickly navigate long threads</h2>
-												<p class="font-semibold mt-4 mb-2">Painpoints</p>
-												<p class="mb-4">The longer a thread, the harder it is to navigate. Often, it can be useful to return to a previous checkpoint or previous prompt to take a different approach. However, scrolling longer threads to find those previous points can be difficult.</p>
+												<p class="font-semibold mt-4 mb-2">Pain Points</p>
+												<p class="mb-4">The longer a thread, the harder it is to navigate. Often, it is useful to return to a previous checkpoint or prompt to take a different approach. However, scrolling through longer threads to find those points can be difficult.</p>
 												<p class="font-semibold mt-4 mb-2">Proposed solution</p>
 												<p class="mb-4">Borrowing from the existing minimap in the editor offers a solution:</p>
 												<ul class="space-y-1 pl-5 list-disc mb-4">
@@ -1474,16 +1474,16 @@
 													<li>minimap and all child elements are clickable to jump to that point in the thread</li>
 													<li>visual markers in the minimap include informational tooltips for quick reference</li>
 												</ul>
-												<p class="mb-4">These combined behaviors allow the user to traverse a thread more quickly while targeting specific points with ease.</p>
+												<p class="mb-4">These combined behaviors allow the user to traverse a thread more quickly and target specific points with ease.</p>
 												<hr class="border-t border-(--border-variant) my-6" />
 												<p class="mb-4">The following recommendations are not represented in this prototype.</p>
 												<h2 class="text-lg font-semibold tracking-tight border-b border-(--border) pb-1 mb-3">Persistent config UI for LLM providers</h2>
-												<p class="font-semibold mt-4 mb-2">Painpoints</p>
+												<p class="font-semibold mt-4 mb-2">Pain Points</p>
 												<p class="mb-4">In the Settings menu, adding a new LLM provider provides the user with UI, including detailed inputs per model. Once the provider is added, the UI is limited to just the API key, forcing the user to use <code class="rounded border border-(--border-variant) bg-(--elevated_surface-background) px-1 py-px font-zed-mono text-[10px] text-(--text)">settings.json</code> to configure future changes. This inconsistent config UI causes confusion and friction.</p>
 												<p class="font-semibold mt-4 mb-2">Proposed solution</p>
 												<p class="mb-4">Retain the same config UI before and after adding a provider. This would set clear and consistent expectations on where and how to make changes.</p>
 												<h2 class="text-lg font-semibold tracking-tight border-b border-(--border) pb-1 mb-3">Send diagnostics to agent</h2>
-												<p class="font-semibold mt-4 mb-2">Painpoints</p>
+												<p class="font-semibold mt-4 mb-2">Pain Points</p>
 												<p class="mb-4">While "Add to Agent Thread" is helpful for addressing something specific with an agent, sharing an error or warning from Project Diagnostics requires the user to copy/paste the diagnostic text in addition to sharing the associated code with the agent. Two separate steps requiring different actions.</p>
 												<p class="font-semibold mt-4 mb-2">Proposed solution</p>
 												<p class="mb-4">Merge these steps into 1 to streamline the experience when addressing warnings and errors in a thread:</p>
@@ -1491,9 +1491,9 @@
 													<li>Add a button to the diagnostic text next to the copy icon button. This would be the most contextual and visible location.</li>
 													<li>Extend the existing "Add to Agent Thread" behavior by passing associated diagnostic data along with the highlighted code. This would meet users where they already are and would stay on pattern.</li>
 												</ol>
-												<p class="mb-4">While either of the above changes could stand on their own, together, they provide a more holistic improvement.</p>
+												<p class="mb-4">While either of the above changes could stand on its own, together they provide a more holistic improvement.</p>
 												<hr class="border-t border-(--border-variant) my-6" />
-												<p class="mb-4">This prototype is a modification of the demo from <a href="https://zed.dev">https://zed.dev</a>. It is intended for demonstration only.</p>
+												<p class="mb-4">This prototype is a modification of the demo from <a href="https://zed.dev" target="_blank">https://zed.dev</a>. It is intended for demonstration only.<br/>Author: <a href="https://michaeldtodd.com" target="_blank">Michael David Todd</a> design engineer / creative technologist</p>
 											</article>
 										</div>
 										<div data-orientation="vertical" data-has-overflow-y="" data-overflow-y-end="" data-id="base-ui-_R_2ld9nealucnqalb_-scrollbar" data-inspector-target="true" class="relative z-20 flex bg-(--scrollbar-track-background) border-l border-(--scrollbar-track-border) w-4 justify-center" style="position: absolute; touch-action: none; user-select: none; top: 0px; bottom: var(--scroll-area-corner-height); inset-inline-end: 0px; --scroll-area-thumb-height: 56.691489361702125px">
