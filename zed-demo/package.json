@@ -1,0 +1,13 @@
+{
+  "name": "zed-design-crit",
+  "version": "1.0.0",
+  "description": "Zed interactive demo",
+  "private": true,
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "build": "echo 'Static site - no build required'"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^1.4.2"
+  }
+}
