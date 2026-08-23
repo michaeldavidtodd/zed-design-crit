@@ -143,6 +143,50 @@ body {
 	opacity: 0.3;
 }
 
+/* Checkpoint marker — dot when collapsed, icon when expanded.
+ * The .mm-milestone container is a fixed-size box so dot and icon can be
+ * sized independently without shifting the marker's position. */
+.conversation-minimap .mm-block--checkpoint {
+	inset: 0 2px;
+	background: transparent;
+}
+.conversation-minimap .mm-block--checkpoint .mm-milestone {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	width: 12px;
+	height: 12px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.conversation-minimap .mm-milestone__dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--text-muted);
+	opacity: 0.8;
+}
+
+/* Checkpoint icon — expanded state (use the actual icon) */
+.conversation-minimap.is-hover .mm-block--checkpoint {
+	box-shadow: none;
+}
+.conversation-minimap.is-hover .mm-milestone__dot {
+	display: none;
+}
+.conversation-minimap .mm-block--checkpoint svg {
+	display: none;
+	width: 12px;
+	height: 12px;
+	color: var(--text-muted);
+	opacity: 0.8;
+}
+.conversation-minimap.is-hover .mm-block--checkpoint svg {
+	display: block;
+}
+
 /* Viewport handle — mirrors the editor's minimap thumb */
 .conversation-minimap .mm-handle {
 	position: absolute;

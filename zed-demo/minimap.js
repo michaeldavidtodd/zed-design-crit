@@ -49,11 +49,11 @@
   label.append(labelTitle, labelText);
 
   const MIN_HANDLE = 14; // px — keep the handle grabbable on very long threads
-  const TYPE_NAMES = { user: "You", tool: "Tool", agent: "Agent" };
+  const TYPE_NAMES = { user: "You", tool: "Tool", agent: "Agent", "checkpoint-restore": "Checkpoint", "checkpoint-compaction": "Compaction" };
 
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
-  /** @type {Array<{el: Element, type: string, turn: number, block: HTMLElement, rawTop: number, rawH: number, top: number, height: number, summary: string}>} */
+  /** @type {Array<{el: Element, type: string, turn: number, block: HTMLElement, rawTop: number, rawH: number, top: number, height: number, summary: string, icon: SVGSVGElement?}>} */
   let entries = [];
   let scale = 1;
   let contentH = 0;
@@ -63,6 +63,14 @@
     if (el.dataset.demo === "user") return "user";
     if (el.dataset.demoTool) return "tool";
     if (el.dataset.demoReply) return "agent";
+    if (el.dataset.demoCheckpoint) return "checkpoint";
+    return null;
+  }
+
+  function checkpointType(el) {
+    const ct = el.dataset.demoCheckpoint;
+    if (ct === "restore") return "checkpoint-restore";
+    if (ct === "compaction") return "checkpoint-compaction";
     return null;
   }
 
@@ -80,25 +88,45 @@
     let turn = 0;
 
     for (const el of content.querySelectorAll(
-      '[data-demo="user"], [data-demo-tool], [data-demo-reply]'
+      '[data-demo="user"], [data-demo-tool], [data-demo-reply], [data-demo-checkpoint]'
     )) {
       const type = typeOf(el);
-      if (!type || el.hidden) continue;
+      const ctype = checkpointType(el);
+      if (!type && !ctype) continue;
+      if (el.hidden) continue;
       if (type === "user") turn = Number(el.dataset.demoTurn) || turn + 1;
 
       const block = document.createElement("div");
-      block.className = "mm-block mm-block--" + type;
+      if (ctype) {
+        block.className = "mm-block mm-block--checkpoint";
+        block.dataset.checkpointIcon = ctype;
+        // Fixed-size container keeps dot and icon centered on the same
+        // point so they can be sized independently.
+        const marker = document.createElement("span");
+        marker.className = "mm-milestone";
+        const dot = document.createElement("span");
+        dot.className = "mm-milestone__dot";
+        marker.appendChild(dot);
+        const svg = el.querySelector("svg");
+        if (svg) marker.appendChild(svg.cloneNode(true));
+        block.appendChild(marker);
+      } else {
+        block.className = "mm-block mm-block--" + type;
+      }
       track.appendChild(block);
       entries.push({
         el,
-        type,
+        type: ctype || type,
         turn,
         block,
         rawTop: 0,
         rawH: 0,
         top: 0,
         height: 0,
-        summary: summaryOf(el, type),
+        summary: ctype ? (ctype === "checkpoint-restore" ? "Checkpoint" : "Compaction") : summaryOf(el, type),
+        icon: ctype
+          ? el.querySelector('.icon-compaction, .icon-restore')
+          : null,
       });
     }
     layout();
@@ -115,6 +143,7 @@
     // The whole document maps onto the whole strip.
     scale = stripHeight() / Math.max(1, contentH);
 
+    const isHover = minimap.classList.contains("is-hover");
     for (const e of entries) {
       e.rawTop = e.el.offsetTop;
       e.rawH = e.el.offsetHeight;
@@ -122,6 +151,12 @@
       e.height = Math.max(2, e.rawH * scale);
       e.block.style.top = e.top + "px";
       e.block.style.height = e.height + "px";
+      // Populate the checkpoint icon in expanded state
+      if (e.type && e.type.startsWith("checkpoint-") && e.icon && isHover) {
+        if (!e.block.querySelector("svg")) {
+          e.block.appendChild(e.icon.cloneNode(true));
+        }
+      }
     }
     positionHandle();
   }
@@ -222,7 +257,7 @@
     const hit = entries.find(
       (en) => docY >= en.rawTop && docY < en.rawTop + Math.max(1, en.rawH)
     );
-    if (hit) {
+    if (hit && TYPE_NAMES[hit.type]) {
       const pct = maxScroll === 0 ? 100 : Math.round((hit.rawTop / contentH) * 100);
       const below = contentH - hit.rawTop - hit.rawH;
       const belowPx = Math.round(below);
