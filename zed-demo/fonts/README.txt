@@ -1,6 +1,8 @@
-Drop the font files here to make the demo work offline:
+Font sources:
 
-  zedMono.woff2   (Lilex Regular)      -> https://zed.dev/_next/static/media/Lilex_Regular-s.p.15fuilmy_nwr..woff2
-  plexSans.woff2  (IBM Plex Sans)      -> https://zed.dev/_next/static/media/IBMPlexSans_Regular-s.p.0r~h.uth-bdby.woff2
+  zedMono     (Lilex Regular)    -> Local copy (fonts/zedMono.woff2)
+  plexSans    (IBM Plex Sans)    -> Google Fonts CDN
+  plexMono    (IBM Plex Mono)    -> Google Fonts CDN
 
-Without them the demo loads the fonts from zed.dev automatically.
+zedMono is bundled locally for offline use.
+plexSans and plexMono load from Google Fonts.
